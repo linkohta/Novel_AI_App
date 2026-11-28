@@ -17,6 +17,11 @@ import {
 } from '../utils/templateFileIO';
 import { errorMessage } from '../utils/errorMessage';
 import { makeCharacter } from '../utils/characters';
+import { clampCount } from '../utils/numbers';
+import {
+  buildQueueTemplateRowsFromImages,
+  defaultImageTemplateName,
+} from '../utils/queueTemplateFromImages';
 
 interface UseQueueTemplateDraftParams {
   queueItems: QueueItem[];
@@ -69,6 +74,12 @@ export function useQueueTemplateDraft({
   const [queueTemplateDraft, setQueueTemplateDraft] = useState<QueueTemplateDraft | null>(null);
   const [queueTemplateApplyState, setQueueTemplateApplyState] =
     useState<QueueTemplateApplyState | null>(null);
+  // 「画像からtxtを作成」欄のテンプレート名・各行の枚数。全行一括の枚数指定
+  // （useQueueItemsのbulkCount）と同じくその場限りの操作用の入力のため、
+  // settings.jsonには永続化しない（テンプレート名が残っていると、次に別の画像から
+  // 作ったtxtをインポートしたときに同名のテンプレートを上書きしやすくなるため）。
+  const [imageTemplateName, setImageTemplateName] = useState('');
+  const [imageTemplateCount, setImageTemplateCount] = useState('1');
 
   function openQueueTemplateSaveDialog() {
     setQueueTemplateDraft({
@@ -194,6 +205,33 @@ export function useQueueTemplateDraft({
     }
   }
 
+  // 選択した複数のNovelAI生成PNGから、1画像＝1行の複数プロンプトテンプレートを
+  // 組み立ててtxtに書き出す。テンプレート一覧への保存は行わず、書き出したtxtは
+  // 「txtファイルからインポート」で読み込める。
+  async function handleExportQueueTemplateFromImages(files: File[]) {
+    if (!files.length) return;
+    try {
+      const { rows, skipped } = await buildQueueTemplateRowsFromImages(
+        files,
+        clampCount(imageTemplateCount)
+      );
+      const skippedNote = skipped.length ? `読み取れなかった画像: ${skipped.join(' / ')}` : '';
+      if (!rows.length) {
+        setStatus(
+          ['選択した画像からNovelAIの生成情報を読み取れませんでした', skippedNote]
+            .filter(Boolean)
+            .join('。')
+        );
+        return;
+      }
+      const name = imageTemplateName.trim() || defaultImageTemplateName();
+      const exportStatus = await exportTemplateFile(name, serializeQueueTemplate({ name, rows }));
+      setStatus([exportStatus, skippedNote].filter(Boolean).join('。'));
+    } catch (err) {
+      setStatus(`画像からのtxt作成に失敗しました: ${errorMessage(err)}`);
+    }
+  }
+
   function handleApplyQueueTemplate(template: QueueTemplate) {
     setQueueTemplateApplyState({ template });
   }
@@ -231,6 +269,11 @@ export function useQueueTemplateDraft({
     handleSaveQueueTemplate,
     handleExportQueueTemplate,
     handleImportQueueTemplateFiles,
+    imageTemplateName,
+    setImageTemplateName,
+    imageTemplateCount,
+    setImageTemplateCount,
+    handleExportQueueTemplateFromImages,
     handleApplyQueueTemplate,
     handleQueueTemplateApplyConfirm,
   };

@@ -130,6 +130,11 @@ export default function BatchTab({
         onDeleteQueueTemplate={onDeleteQueueTemplate}
         onExportQueueTemplate={queueTemplateApi.handleExportQueueTemplate}
         onImportQueueTemplateFiles={queueTemplateApi.handleImportQueueTemplateFiles}
+        imageTemplateName={queueTemplateApi.imageTemplateName}
+        setImageTemplateName={queueTemplateApi.setImageTemplateName}
+        imageTemplateCount={queueTemplateApi.imageTemplateCount}
+        setImageTemplateCount={queueTemplateApi.setImageTemplateCount}
+        onExportQueueTemplateFromImages={queueTemplateApi.handleExportQueueTemplateFromImages}
       />
     </>
   );

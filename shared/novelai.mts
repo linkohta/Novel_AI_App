@@ -18,6 +18,27 @@ const QUALITY_TAGS: Record<string, string> = {
 
 const DEFAULT_QUALITY_TAGS = 'very aesthetic, masterpiece, no text';
 
+// 既知のQuality Tags文字列（重複を除き、長いものから順に並べる）。より長い
+// 文字列が別の候補を末尾に含む場合でも、長い方を先に照合して取り残しを防ぐ。
+const KNOWN_QUALITY_TAGS = [
+  ...new Set([...Object.values(QUALITY_TAGS), DEFAULT_QUALITY_TAGS]),
+].sort((a, b) => b.length - a.length);
+
+// PNGのメタデータに記録されたプロンプトから、生成時に末尾へ自動連結された
+// Quality Tagsを取り除く（`buildRequestBody`・公式サイトと同じ「`, `区切りで
+// 末尾に連結」「本文が空ならQuality Tagsのみ」の形を逆にたどる）。PNGからは
+// モデルを正確に判別できないため、既知のQuality Tags文字列のうち末尾に一致する
+// ものを1つだけ除去する。一致しなければそのまま返す。
+export function stripQualityTags(prompt: string): string {
+  const trimmed = prompt.trimEnd();
+  for (const tags of KNOWN_QUALITY_TAGS) {
+    if (trimmed === tags) return '';
+    const suffix = `, ${tags}`;
+    if (trimmed.endsWith(suffix)) return trimmed.slice(0, -suffix.length);
+  }
+  return prompt;
+}
+
 // 公式サイトの「Variety+」トグルON時に`skip_cfg_above_sigma`へ設定される
 // モデルごとの値。V5系はテーブル上nullのため、ONでもnullのまま送る。
 const SKIP_CFG_ABOVE_SIGMA: Record<string, number | null> = {

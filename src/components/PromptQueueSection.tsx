@@ -33,6 +33,11 @@ interface PromptQueueSectionProps {
   onDeleteQueueTemplate: (id: string) => void;
   onExportQueueTemplate: (template: QueueTemplate) => void;
   onImportQueueTemplateFiles: (files: File[]) => void;
+  imageTemplateName: string;
+  setImageTemplateName: (value: string) => void;
+  imageTemplateCount: string;
+  setImageTemplateCount: (value: string) => void;
+  onExportQueueTemplateFromImages: (files: File[]) => void;
 }
 
 // 「複数プロンプト連続生成」セクション。全行一括操作（QueueBulkControls）・
@@ -65,6 +70,11 @@ export default function PromptQueueSection({
   onDeleteQueueTemplate,
   onExportQueueTemplate,
   onImportQueueTemplateFiles,
+  imageTemplateName,
+  setImageTemplateName,
+  imageTemplateCount,
+  setImageTemplateCount,
+  onExportQueueTemplateFromImages,
 }: PromptQueueSectionProps) {
   return (
     <Section id="promptQueueSection" title="複数プロンプト連続生成" open={open} onToggle={onToggle}>
@@ -111,6 +121,11 @@ export default function PromptQueueSection({
         onDeleteQueueTemplate={onDeleteQueueTemplate}
         onExportQueueTemplate={onExportQueueTemplate}
         onImportQueueTemplateFiles={onImportQueueTemplateFiles}
+        imageTemplateName={imageTemplateName}
+        setImageTemplateName={setImageTemplateName}
+        imageTemplateCount={imageTemplateCount}
+        setImageTemplateCount={setImageTemplateCount}
+        onExportQueueTemplateFromImages={onExportQueueTemplateFromImages}
       />
 
       <label>保存先フォルダ名（任意）</label>
