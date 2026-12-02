@@ -106,6 +106,28 @@ export interface QueueTemplateApplyState {
   template: QueueTemplate;
 }
 
+// 「画像からtxtを作成」で画像1枚から読み取った、テンプレート1行分の内容。
+// 枚数は並び順指定ダイアログで全行共通に指定するため含めない。
+export type ImageTemplateRowContent = Omit<QueueTemplateDraftRow, 'count'>;
+
+// 並び順指定ダイアログの1行（画像1枚）。
+export interface ImageTemplateEntry {
+  // 並べ替え・除外で行を特定するためのid（同じ画像を2回追加しても区別できるよう、
+  // ファイル名ではなく追加のたびに採番する）。
+  id: string;
+  // サムネイル表示用（保存はしない）。
+  file: File;
+  row: ImageTemplateRowContent;
+}
+
+// 並び順指定ダイアログの状態。開いている間だけ存在する（永続化しない）。
+export interface ImageTemplateDraft {
+  name: string;
+  entries: ImageTemplateEntry[];
+  // 読み取れなかったため一覧に含めていない画像（「ファイル名: 理由」の形）。
+  skipped: string[];
+}
+
 export interface HistoryItem {
   fileName: string;
   filePath: string;

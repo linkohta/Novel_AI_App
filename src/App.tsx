@@ -11,6 +11,7 @@ import { useNamedList } from './hooks/useNamedList';
 import { useFavoritesList } from './hooks/useFavoritesList';
 import { useQueueItems } from './hooks/useQueueItems';
 import { useQueueTemplateDraft } from './hooks/useQueueTemplateDraft';
+import { useQueueTemplateFromImages } from './hooks/useQueueTemplateFromImages';
 import { useCharacters } from './hooks/useCharacters';
 import { useVibeTransfer } from './hooks/useVibeTransfer';
 import { useVibeEncoding } from './hooks/useVibeEncoding';
@@ -131,6 +132,7 @@ export default function App() {
     queueTemplatesList,
     setStatus,
   });
+  const imageTemplateApi = useQueueTemplateFromImages(setStatus);
 
   // useCharacters（キャラクター名で追加 でテンプレートを組み合わせられる）と
   // usePromptLibrary（プロンプトテンプレートの適用）の両方で共有される——
@@ -349,6 +351,7 @@ export default function App() {
             onStopBatch={handleStopBatch}
             queueApi={queueApi}
             queueTemplateApi={queueTemplateApi}
+            imageTemplateApi={imageTemplateApi}
             queueTemplates={queueTemplatesList.items}
             onDeleteQueueTemplate={queueTemplatesList.removeItem}
             queueInterval={queueInterval}
@@ -438,6 +441,7 @@ export default function App() {
         templateApplyState={templateApplyState}
         setTemplateApplyState={setTemplateApplyState}
         queueTemplateApi={queueTemplateApi}
+        imageTemplateApi={imageTemplateApi}
         favorites={favorites}
         favoriteOptionGroups={buildFavoriteOptionGroups(
           favoriteArtists.items,

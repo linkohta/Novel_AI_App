@@ -90,7 +90,11 @@ export function usePromptLibrary({
 
   async function handleExportTemplate(template: NamedItem) {
     try {
-      setStatus(await exportTemplateFile(template.name, serializePromptTemplate(template)));
+      const { message } = await exportTemplateFile(
+        template.name,
+        serializePromptTemplate(template)
+      );
+      setStatus(message);
     } catch (err) {
       setStatus(`エクスポートに失敗しました: ${errorMessage(err)}`);
     }

@@ -444,6 +444,105 @@ button.secondary {
   font-size: 12px;
   margin-top: 8px;
 }
+/* 「画像からtxtを作成」の並び順指定ダイアログ。サムネイル・ファイル名・プロンプト
+   冒頭・操作ボタンを1行に並べるため、既定の幅（420px）より広くする。 */
+.modal.image-order-modal {
+  width: 640px;
+  max-width: 90vw;
+}
+.image-order-modal .row > .image-order-count {
+  flex: 0 0 110px;
+}
+.image-order-skipped {
+  color: #e0a35a;
+}
+.image-order-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #a9abb5;
+}
+.image-order-toolbar button {
+  width: auto;
+  margin: 0;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.image-order-list {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+}
+.image-order-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 6px 8px;
+  background: #1a1b20;
+  border: 1px solid #3c3d47;
+  border-radius: 6px;
+  cursor: grab;
+}
+.image-order-item.dragging {
+  opacity: 0.4;
+}
+/* ドロップ先の目印。レイアウトがずれないよう、枠線ではなく内側の影で線を引く。 */
+.image-order-item.drop-before {
+  box-shadow: inset 0 3px 0 #6c8cff;
+}
+.image-order-item.drop-after {
+  box-shadow: inset 0 -3px 0 #6c8cff;
+}
+.image-order-handle {
+  color: #6b6d78;
+  font-size: 16px;
+}
+.image-order-index {
+  min-width: 2em;
+  text-align: right;
+  font-size: 12px;
+  color: #a9abb5;
+}
+.image-order-thumb {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  background: #111216;
+  border-radius: 4px;
+}
+.image-order-info {
+  flex: 1;
+  min-width: 0;
+}
+.image-order-name,
+.image-order-prompt {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.image-order-name {
+  font-size: 13px;
+}
+.image-order-prompt {
+  margin-top: 2px;
+  font-size: 11px;
+  color: #a9abb5;
+}
+.image-order-buttons {
+  display: flex;
+  gap: 4px;
+}
+.image-order-buttons button {
+  width: auto;
+  margin: 0;
+  padding: 4px 8px;
+  font-size: 12px;
+}
 details.section {
   margin-top: 14px;
 }
