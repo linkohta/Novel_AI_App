@@ -11,11 +11,8 @@ interface QueueTemplatePanelProps {
   onDeleteQueueTemplate: (id: string) => void;
   onExportQueueTemplate: (template: QueueTemplate) => void;
   onImportQueueTemplateFiles: (files: File[]) => void;
-  imageTemplateName: string;
-  setImageTemplateName: (value: string) => void;
-  imageTemplateCount: string;
-  setImageTemplateCount: (value: string) => void;
-  onExportQueueTemplateFromImages: (files: File[]) => void;
+  // 「画像からtxtを作成」でPNGを選んだとき（並び順指定ダイアログを開く）。
+  onOpenImageTemplateDialog: (files: File[]) => void;
 }
 
 // 「複数プロンプト連続生成」セクション内の複数プロンプトテンプレート欄
@@ -29,11 +26,7 @@ export default function QueueTemplatePanel({
   onDeleteQueueTemplate,
   onExportQueueTemplate,
   onImportQueueTemplateFiles,
-  imageTemplateName,
-  setImageTemplateName,
-  imageTemplateCount,
-  setImageTemplateCount,
-  onExportQueueTemplateFromImages,
+  onOpenImageTemplateDialog,
 }: QueueTemplatePanelProps) {
   return (
     <>
@@ -55,36 +48,15 @@ export default function QueueTemplatePanel({
         onChange={(e) => handleMultipleFiles(e, onImportQueueTemplateFiles)}
       />
 
-      <div className="row">
-        <div>
-          <label>テンプレート名（任意）</label>
-          <input
-            type="text"
-            placeholder="画像から作成_日時"
-            value={imageTemplateName}
-            onChange={(e) => setImageTemplateName(e.target.value)}
-          />
-        </div>
-        <div>
-          <label>各行の枚数</label>
-          <input
-            type="number"
-            min="1"
-            max="100"
-            value={imageTemplateCount}
-            onChange={(e) => setImageTemplateCount(e.target.value)}
-          />
-        </div>
-      </div>
       <label>画像からtxtを作成（PNGを複数選択）</label>
       <input
         type="file"
         accept="image/png"
         multiple
-        onChange={(e) => handleMultipleFiles(e, onExportQueueTemplateFromImages)}
+        onChange={(e) => handleMultipleFiles(e, onOpenImageTemplateDialog)}
       />
       <p className="hint">
-        NovelAIで生成したPNGを選ぶと、画像1枚を1行として（ファイル名順）プロンプト・ネガティブプロンプト・キャラクタープロンプトを並べた複数プロンプトテンプレートのtxtを書き出します。末尾に自動追加されたQuality
+        NovelAIで生成したPNGを選ぶと、画像の順番を指定するダイアログが開きます（初期状態はファイル名順）。並べ替えた順に画像1枚を1行として、プロンプト・ネガティブプロンプト・キャラクタープロンプトを並べた複数プロンプトテンプレートのtxtを書き出します。末尾に自動追加されたQuality
         Tagsは取り除きます。書き出したtxtは上の「txtファイルからインポート」で読み込めます。
       </p>
 

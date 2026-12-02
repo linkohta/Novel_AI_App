@@ -2,6 +2,8 @@ interface ModalButtonsProps {
   onCancel: () => void;
   onConfirm: () => void;
   confirmLabel?: string;
+  // 確定できない状態（対象が空など）のとき確定ボタンを無効にする。
+  confirmDisabled?: boolean;
 }
 
 // 編集・適用系モーダル共通の「キャンセル／保存（反映）」ボタン行。
@@ -12,13 +14,14 @@ export default function ModalButtons({
   onCancel,
   onConfirm,
   confirmLabel = '保存',
+  confirmDisabled = false,
 }: ModalButtonsProps) {
   return (
     <div className="modal-buttons">
       <button type="button" className="secondary" onClick={onCancel}>
         キャンセル
       </button>
-      <button type="button" onClick={onConfirm}>
+      <button type="button" onClick={onConfirm} disabled={confirmDisabled}>
         {confirmLabel}
       </button>
     </div>

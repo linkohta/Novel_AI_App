@@ -4,6 +4,7 @@ import PromptQueueSection from './PromptQueueSection';
 import type { QueueTemplate, SectionState } from '../types/domain';
 import type { UseQueueItemsResult } from '../hooks/useQueueItems';
 import type { UseQueueTemplateDraftResult } from '../hooks/useQueueTemplateDraft';
+import type { UseQueueTemplateFromImagesResult } from '../hooks/useQueueTemplateFromImages';
 import { handleSingleFile } from '../utils/fileInput';
 
 interface BatchTabProps {
@@ -21,6 +22,8 @@ interface BatchTabProps {
   queueApi: UseQueueItemsResult;
   // useQueueTemplateDraftの戻り値をそのまま受け取る（テンプレートの保存・適用）。
   queueTemplateApi: UseQueueTemplateDraftResult;
+  // useQueueTemplateFromImagesの戻り値（「画像からtxtを作成」の並び順指定ダイアログを開く）。
+  imageTemplateApi: UseQueueTemplateFromImagesResult;
   queueTemplates: QueueTemplate[];
   onDeleteQueueTemplate: (id: string) => void;
   queueInterval: string;
@@ -50,6 +53,7 @@ export default function BatchTab({
   onStopBatch,
   queueApi,
   queueTemplateApi,
+  imageTemplateApi,
   queueTemplates,
   onDeleteQueueTemplate,
   queueInterval,
@@ -130,11 +134,7 @@ export default function BatchTab({
         onDeleteQueueTemplate={onDeleteQueueTemplate}
         onExportQueueTemplate={queueTemplateApi.handleExportQueueTemplate}
         onImportQueueTemplateFiles={queueTemplateApi.handleImportQueueTemplateFiles}
-        imageTemplateName={queueTemplateApi.imageTemplateName}
-        setImageTemplateName={queueTemplateApi.setImageTemplateName}
-        imageTemplateCount={queueTemplateApi.imageTemplateCount}
-        setImageTemplateCount={queueTemplateApi.setImageTemplateCount}
-        onExportQueueTemplateFromImages={queueTemplateApi.handleExportQueueTemplateFromImages}
+        onOpenImageTemplateDialog={imageTemplateApi.openImageTemplateDialog}
       />
     </>
   );

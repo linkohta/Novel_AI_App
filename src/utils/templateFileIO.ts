@@ -52,8 +52,22 @@ export function formatImportStatus({ added, updated, errors }: TemplateImportRes
   return parts.join('。');
 }
 
-// テンプレート名からファイル名を決めて書き出し、ステータス表示用の文言を返す。
-export async function exportTemplateFile(name: string, text: string): Promise<string> {
+export interface TemplateExportResult {
+  // 保存ダイアログで保存したか（キャンセル時はfalse）。
+  saved: boolean;
+  // ステータス表示用の文言。
+  message: string;
+}
+
+// テンプレート名からファイル名を決めて書き出す。保存ダイアログをキャンセルしたか
+// どうかを返すのは、「画像からtxtを作成」の並び順指定ダイアログを、キャンセル時は
+// 並べ替えた内容のまま開いたままにするため。
+export async function exportTemplateFile(
+  name: string,
+  text: string
+): Promise<TemplateExportResult> {
   const savedPath = await window.api.exportTextFile(templateNameToFileName(name), text);
-  return savedPath ? `テンプレートを書き出しました: ${savedPath}` : 'エクスポートを中止しました';
+  return savedPath
+    ? { saved: true, message: `テンプレートを書き出しました: ${savedPath}` }
+    : { saved: false, message: 'エクスポートを中止しました' };
 }
