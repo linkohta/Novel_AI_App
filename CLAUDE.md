@@ -41,7 +41,7 @@ npm run format:check   # 整形が必要な差分がないかチェックのみ�
 npm run typecheck      # tsc --noEmit で src/ 側（tsconfig.app.json）・electron/main/preload/shared側（tsconfig.electron.json）の両方を型検査
 ```
 
-- CI（`.github/workflows/ci.yml`）は PR と `master` への push ごとに、Claude Code の設定の検査（`claude-config`）と、`npm run check`・`build:web`・`build:electron`（`project-checks`、windows-latest）を実行する。
+- CI は PR と `master` への push ごとに、Claude Code の設定の検査（`.github/workflows/claude-config.yml` の `claude-config`。テンプレートの管理ファイルなので書き換えない）と、`npm run check`・`build:web`・`build:electron`（`ci.yml` の `project-checks`、windows-latest）を実行する。
 - 画面の確認は `npm run dev` で実際のElectronアプリを起動して行う（`window.api` はpreload経由でのみ提供されるため、`npx vite preview` 等でブラウザ単体表示すると `window.api` が無く動作しない）。
 - 依存関係を追加・更新したら `npm audit` で既知の脆弱性が無いことを確認する。
 
