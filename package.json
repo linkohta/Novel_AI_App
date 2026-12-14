@@ -13,7 +13,8 @@
     "dist:win": "npm run build:web && npm run build:electron && electron-builder --win nsis portable",
     "format": "prettier --write main.ts preload.ts electron shared src *.ts",
     "format:check": "prettier --check main.ts preload.ts electron shared src *.ts",
-    "lint": "eslint main.ts preload.ts electron shared src *.ts"
+    "lint": "eslint main.ts preload.ts electron shared src *.ts",
+    "check": "npm run lint && npm run format:check && npm run typecheck"
   },
   "author": "",
   "license": "Apache-2.0",
@@ -57,7 +58,11 @@
       "!out-dev/**",
       "!*.ts",
       "!tsconfig*.json",
-      "!*.log"
+      "!*.log",
+      "!.claude/**",
+      "!.github/**",
+      "!docs/**",
+      "!CLAUDE.md"
     ],
     "directories": {
       "output": "dist"
