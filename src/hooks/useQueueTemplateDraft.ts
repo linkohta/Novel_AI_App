@@ -22,6 +22,8 @@ interface UseQueueTemplateDraftParams {
   queueItems: QueueItem[];
   setQueueItems: Dispatch<SetStateAction<QueueItem[]>>;
   queueTemplatesList: NamedListApi<QueueTemplate, { name: string; rows: QueueTemplateDraftRow[] }>;
+  // テンプレート適用時に、保存先フォルダ名の欄を自動設定するために使う。
+  setQueueFolderName: (value: string) => void;
   setStatus: (status: string) => void;
 }
 
@@ -64,6 +66,7 @@ export function useQueueTemplateDraft({
   queueItems,
   setQueueItems,
   queueTemplatesList,
+  setQueueFolderName,
   setStatus,
 }: UseQueueTemplateDraftParams) {
   const [queueTemplateDraft, setQueueTemplateDraft] = useState<QueueTemplateDraft | null>(null);
@@ -197,7 +200,8 @@ export function useQueueTemplateDraft({
     setQueueTemplateApplyState({ template });
   }
 
-  function handleQueueTemplateApplyConfirm(rows: QueueTemplateRow[]) {
+  function handleQueueTemplateApplyConfirm(rows: QueueTemplateRow[], folderName: string) {
+    setQueueFolderName(folderName);
     setQueueItems(
       toDraftRows(rows).map((row) => ({
         id: window.crypto.randomUUID(),

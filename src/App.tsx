@@ -130,6 +130,7 @@ export default function App() {
     queueItems,
     setQueueItems,
     queueTemplatesList,
+    setQueueFolderName,
     setStatus,
   });
   const imageTemplateApi = useQueueTemplateFromImages(setStatus);
