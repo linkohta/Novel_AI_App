@@ -1,6 +1,7 @@
 import { app } from 'electron';
 import path from 'path';
 import fs from 'fs';
+import type { OutputTarget } from '../src/types/window-api';
 
 const userDataDir = app.getPath('userData');
 
@@ -37,9 +38,11 @@ export function writeJson(filePath: string, data: any): void {
   fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf-8');
 }
 
-export function getOutputDir(): string {
-  const settings = readJson<{ outputDir?: string }>(settingsPath, {});
-  return typeof settings.outputDir === 'string' && settings.outputDir.trim()
-    ? settings.outputDir
-    : defaultOutputDir;
+// 複数プロンプト連続生成専用の保存先（settings.queueOutputDir）が未設定なら、
+// 通常の保存先と同じフォルダを使う。
+export function getOutputDir(target: OutputTarget = 'default'): string {
+  const settings = readJson<{ outputDir?: string; queueOutputDir?: string }>(settingsPath, {});
+  const candidates =
+    target === 'queue' ? [settings.queueOutputDir, settings.outputDir] : [settings.outputDir];
+  return candidates.find((dir) => typeof dir === 'string' && dir.trim()) || defaultOutputDir;
 }

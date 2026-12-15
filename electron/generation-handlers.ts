@@ -10,6 +10,7 @@ import {
   requestEncodeVibe,
 } from './novelai-client';
 import type { BuildRequestBodyParams } from '../shared/novelai.mjs';
+import type { OutputTarget } from '../src/types/window-api';
 
 export function registerGenerationHandlers(): void {
   ipcMain.handle('get-subscription-info', async (event: IpcMainInvokeEvent, apiKey: string) => {
@@ -47,6 +48,7 @@ export function registerGenerationHandlers(): void {
       params: BuildRequestBodyParams & {
         apiKey: string;
         batchFolder?: string;
+        outputTarget?: OutputTarget;
       }
     ) => {
       if (!params.apiKey) throw new Error('APIキーを入力してください');
@@ -65,7 +67,7 @@ export function registerGenerationHandlers(): void {
       const baseName = `${Date.now()}_${body.parameters.seed}`;
       const fileName = `${baseName}.png`;
       const safeBatchFolder = sanitizeBatchFolder(params.batchFolder);
-      const outputDir = getOutputDir();
+      const outputDir = getOutputDir(params.outputTarget);
       const targetDir = safeBatchFolder ? path.join(outputDir, safeBatchFolder) : outputDir;
       fs.mkdirSync(targetDir, { recursive: true });
       const filePath = path.join(targetDir, fileName);

@@ -1,3 +1,4 @@
+import OutputDirField from './OutputDirField';
 import type { SubscriptionInfo } from '../types/window-api';
 
 interface SettingsTabProps {
@@ -9,6 +10,9 @@ interface SettingsTabProps {
   outputDir: string;
   onChooseOutputDir: () => void;
   onResetOutputDir: () => void;
+  queueOutputDir: string;
+  onChooseQueueOutputDir: () => void;
+  onResetQueueOutputDir: () => void;
 }
 
 function formatOpusPerks(info: SubscriptionInfo): string {
@@ -30,6 +34,9 @@ export default function SettingsTab({
   outputDir,
   onChooseOutputDir,
   onResetOutputDir,
+  queueOutputDir,
+  onChooseQueueOutputDir,
+  onResetQueueOutputDir,
 }: SettingsTabProps) {
   return (
     <>
@@ -56,18 +63,22 @@ export default function SettingsTab({
         </p>
       )}
 
-      <label>画像の保存先フォルダ</label>
-      <div className="output-dir-row">
-        <input type="text" readOnly value={outputDir || '（既定のフォルダを使用）'} />
-        <button type="button" onClick={onChooseOutputDir}>
-          参照...
-        </button>
-        {outputDir && (
-          <button type="button" onClick={onResetOutputDir}>
-            既定に戻す
-          </button>
-        )}
-      </div>
+      <OutputDirField
+        label="画像の保存先フォルダ（通常の生成・連続生成）"
+        value={outputDir}
+        emptyText="（既定のフォルダを使用）"
+        resetLabel="既定に戻す"
+        onChoose={onChooseOutputDir}
+        onReset={onResetOutputDir}
+      />
+      <OutputDirField
+        label="複数プロンプト連続生成の保存先フォルダ"
+        value={queueOutputDir}
+        emptyText="（通常の保存先と同じ）"
+        resetLabel="通常と同じにする"
+        onChoose={onChooseQueueOutputDir}
+        onReset={onResetQueueOutputDir}
+      />
     </>
   );
 }
