@@ -30,6 +30,7 @@ interface BatchTabProps {
   setQueueInterval: (value: string) => void;
   queueFolderName: string;
   setQueueFolderName: (value: string) => void;
+  onOpenQueueOutputFolder: () => void;
   queueRunning: boolean;
   queueStatus: string;
   onStartQueue: () => void;
@@ -60,6 +61,7 @@ export default function BatchTab({
   setQueueInterval,
   queueFolderName,
   setQueueFolderName,
+  onOpenQueueOutputFolder,
   queueRunning,
   queueStatus,
   onStartQueue,
@@ -123,6 +125,7 @@ export default function BatchTab({
         setQueueInterval={setQueueInterval}
         queueFolderName={queueFolderName}
         setQueueFolderName={setQueueFolderName}
+        onOpenOutputFolder={onOpenQueueOutputFolder}
         onStartQueue={onStartQueue}
         onStopQueue={onStopQueue}
         queueRunning={queueRunning}

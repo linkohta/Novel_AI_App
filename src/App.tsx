@@ -65,6 +65,7 @@ export default function App() {
   const [prompt, setPrompt] = useState('');
   const [negativePrompt, setNegativePrompt] = useState('');
   const [outputDir, setOutputDir] = useState('');
+  const [queueOutputDir, setQueueOutputDir] = useState('');
   const [sectionState, setSectionState] = useState<SectionState>(DEFAULT_SECTION_STATE);
   const [activeTab, setActiveTab] = useState('prompt');
   const modelParams = useModelParams();
@@ -130,6 +131,7 @@ export default function App() {
     queueItems,
     setQueueItems,
     queueTemplatesList,
+    setQueueFolderName,
     setStatus,
   });
   const imageTemplateApi = useQueueTemplateFromImages(setStatus);
@@ -192,35 +194,38 @@ export default function App() {
     },
   });
 
-  const { currentSettings, handleChooseOutputDir } = useSettingsPersistence({
-    apiKey,
-    setApiKey,
-    prompt,
-    setPrompt,
-    negativePrompt,
-    setNegativePrompt,
-    ...modelParams,
-    outputDir,
-    setOutputDir,
-    characters,
-    setCharacters,
-    vibeTransferImages,
-    setVibeTransferImages,
-    sectionState,
-    setSectionState,
-    queueItems,
-    setQueueItems,
-    batchCount,
-    setBatchCount,
-    batchInterval,
-    setBatchInterval,
-    queueInterval,
-    setQueueInterval,
-    queueFolderName,
-    setQueueFolderName,
-    activeTab,
-    setActiveTab,
-  });
+  const { currentSettings, handleChooseOutputDir, handleChooseQueueOutputDir } =
+    useSettingsPersistence({
+      apiKey,
+      setApiKey,
+      prompt,
+      setPrompt,
+      negativePrompt,
+      setNegativePrompt,
+      ...modelParams,
+      outputDir,
+      setOutputDir,
+      queueOutputDir,
+      setQueueOutputDir,
+      characters,
+      setCharacters,
+      vibeTransferImages,
+      setVibeTransferImages,
+      sectionState,
+      setSectionState,
+      queueItems,
+      setQueueItems,
+      batchCount,
+      setBatchCount,
+      batchInterval,
+      setBatchInterval,
+      queueInterval,
+      setQueueInterval,
+      queueFolderName,
+      setQueueFolderName,
+      activeTab,
+      setActiveTab,
+    });
 
   const { handleLoadImageMetadata, handleLoadQueueItemImageMetadata } = useImageMetadataLoader({
     setPrompt,
@@ -274,6 +279,7 @@ export default function App() {
     queueItems,
     queueInterval,
     queueFolderName,
+    queueOutputDir,
     setQueueRunning,
     batchRunning,
     buildGenerateParams,
@@ -310,6 +316,9 @@ export default function App() {
             outputDir={outputDir}
             onChooseOutputDir={handleChooseOutputDir}
             onResetOutputDir={() => setOutputDir('')}
+            queueOutputDir={queueOutputDir}
+            onChooseQueueOutputDir={handleChooseQueueOutputDir}
+            onResetQueueOutputDir={() => setQueueOutputDir('')}
           />
         </div>
 
@@ -358,6 +367,7 @@ export default function App() {
             setQueueInterval={setQueueInterval}
             queueFolderName={queueFolderName}
             setQueueFolderName={setQueueFolderName}
+            onOpenQueueOutputFolder={() => window.api.openOutputFolder('queue')}
             queueRunning={queueRunning}
             queueStatus={queueStatus}
             onStartQueue={handleStartQueue}

@@ -3,6 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { readJson, writeJson, settingsPath, getOutputDir } from './settings-store';
 import { shell } from 'electron';
+import type { OutputTarget } from '../src/types/window-api';
 
 export function registerSettingsHandlers(): void {
   ipcMain.handle('load-settings', () => readJson(settingsPath, {}));
@@ -12,7 +13,9 @@ export function registerSettingsHandlers(): void {
     return true;
   });
 
-  ipcMain.handle('open-output-folder', () => shell.openPath(getOutputDir()));
+  ipcMain.handle('open-output-folder', (event: IpcMainInvokeEvent, target?: OutputTarget) =>
+    shell.openPath(getOutputDir(target))
+  );
 
   ipcMain.handle('choose-output-folder', async (event: IpcMainInvokeEvent) => {
     const win = BrowserWindow.fromWebContents(event.sender);

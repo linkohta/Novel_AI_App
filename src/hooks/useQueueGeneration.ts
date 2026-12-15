@@ -11,6 +11,9 @@ interface UseQueueGenerationParams {
   queueItems: QueueItem[];
   queueInterval: string;
   queueFolderName: string;
+  // 複数プロンプト連続生成専用の保存先（未設定なら空文字列）。ステータス表示にのみ使う
+  // （実際の保存先はメインプロセスがsettings.jsonから解決する）。
+  queueOutputDir: string;
   setQueueRunning: Dispatch<SetStateAction<boolean>>;
   batchRunning: boolean;
   buildGenerateParams: (extra?: GenerateParamsExtra) => Promise<GenerateImageParams>;
@@ -27,6 +30,7 @@ export function useQueueGeneration({
   queueItems,
   queueInterval,
   queueFolderName,
+  queueOutputDir,
   setQueueRunning,
   batchRunning,
   buildGenerateParams,
@@ -50,6 +54,7 @@ export function useQueueGeneration({
     // フォルダ名を出せるよう、メインプロセスと同じサニタイズをここで済ませる）。
     const folderBaseName = sanitizePathSegment(queueFolderName) || 'queue';
     const queueFolder = `${folderBaseName}_${Date.now()}`;
+    const savedTo = queueOutputDir ? `${queueOutputDir}\\${queueFolder}` : `output/${queueFolder}`;
     const totalCount = items.reduce((sum, item) => sum + item.count, 0);
 
     queueStopRef.current = false;
@@ -78,13 +83,14 @@ export function useQueueGeneration({
               characterPrompts: itemCharacterPrompts,
               vibeTransferImages: itemVibeTransferImages,
               batchFolder: queueFolder,
+              outputTarget: 'queue',
               // 連続生成と同様、毎回ランダムなシードで生成する（0=ランダム）。
               seed: 0,
             })
           );
           recordResult(result);
           done += 1;
-          setQueueStatus(`${done}/${totalCount} 枚生成しました（保存先: output/${queueFolder}）`);
+          setQueueStatus(`${done}/${totalCount} 枚生成しました（保存先: ${savedTo}）`);
         } catch (err) {
           setQueueStatus(
             `${done}/${totalCount} 枚完了後にエラー: ${errorMessage(err)}（中断しました）`
@@ -105,9 +111,7 @@ export function useQueueGeneration({
     }
 
     if (queueStopRef.current) {
-      setQueueStatus(
-        `${done}/${totalCount} 枚生成後に中断しました（保存先: output/${queueFolder}）`
-      );
+      setQueueStatus(`${done}/${totalCount} 枚生成後に中断しました（保存先: ${savedTo}）`);
     }
 
     setQueueRunning(false);

@@ -8,6 +8,10 @@ export interface Settings {
   [key: string]: JsonValue;
 }
 
+// 生成画像の保存先の種類。'queue'は複数プロンプト連続生成専用の保存先
+// （settings.queueOutputDir）、'default'はそれ以外の生成の保存先（settings.outputDir）。
+export type OutputTarget = 'default' | 'queue';
+
 export interface NamedListItem {
   id: string;
   name: string;
@@ -41,6 +45,8 @@ export interface GenerateImageParams {
     referenceStrength?: number;
   }[];
   batchFolder?: string;
+  // 省略時は'default'。
+  outputTarget?: OutputTarget;
 }
 
 export interface GenerateImageResult {
@@ -70,7 +76,7 @@ export interface WindowApi {
   getSubscriptionInfo(apiKey: string): Promise<SubscriptionInfo>;
   // 保存先フォルダをOS標準のファイルマネージャーで開く。shell.openPathの結果
   // （失敗時はエラー文字列、成功時は空文字列）を返す。
-  openOutputFolder(): Promise<string>;
+  openOutputFolder(target?: OutputTarget): Promise<string>;
   chooseOutputFolder(): Promise<string | null>;
   loadChunks(): Promise<NamedListItem[]>;
   saveChunk(chunk: { name: string; text: string }): Promise<NamedListItem[]>;

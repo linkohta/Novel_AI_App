@@ -22,6 +22,7 @@ interface PromptQueueSectionProps {
   setQueueInterval: (value: string) => void;
   queueFolderName: string;
   setQueueFolderName: (value: string) => void;
+  onOpenOutputFolder: () => void;
   onStartQueue: () => void;
   onStopQueue: () => void;
   queueRunning: boolean;
@@ -55,6 +56,7 @@ export default function PromptQueueSection({
   setQueueInterval,
   queueFolderName,
   setQueueFolderName,
+  onOpenOutputFolder,
   onStartQueue,
   onStopQueue,
   queueRunning,
@@ -125,8 +127,11 @@ export default function PromptQueueSection({
         disabled={queueRunning}
       />
       <p className="hint">
-        生成画像は保存先フォルダ内の「フォルダ名_タイムスタンプ」フォルダにまとめて保存されます（未入力時は「queue_タイムスタンプ」）。
+        生成画像は保存先フォルダ内の「フォルダ名_タイムスタンプ」フォルダにまとめて保存されます（未入力時は「queue_タイムスタンプ」）。テンプレートを適用すると、変数に入力した値をつなげた名前が自動で入ります。保存先フォルダは「設定」タブで変更できます。
       </p>
+      <button type="button" className="secondary" onClick={onOpenOutputFolder}>
+        複数プロンプト連続生成の保存フォルダを開く
+      </button>
 
       <div className="row">
         <div>

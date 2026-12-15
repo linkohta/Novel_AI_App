@@ -27,6 +27,8 @@ interface UseSettingsPersistenceParams {
   setVarietyPlus: Dispatch<SetStateAction<boolean>>;
   outputDir: string;
   setOutputDir: Dispatch<SetStateAction<string>>;
+  queueOutputDir: string;
+  setQueueOutputDir: Dispatch<SetStateAction<string>>;
   characters: Character[];
   setCharacters: Dispatch<SetStateAction<Character[]>>;
   vibeTransferImages: VibeTransferImage[];
@@ -78,6 +80,8 @@ export function useSettingsPersistence({
   setVarietyPlus,
   outputDir,
   setOutputDir,
+  queueOutputDir,
+  setQueueOutputDir,
   characters,
   setCharacters,
   vibeTransferImages,
@@ -114,6 +118,7 @@ export function useSettingsPersistence({
       if (typeof settings.qualityToggle === 'boolean') setQualityToggle(settings.qualityToggle);
       if (typeof settings.varietyPlus === 'boolean') setVarietyPlus(settings.varietyPlus);
       if (settings.outputDir) setOutputDir(settings.outputDir);
+      if (settings.queueOutputDir) setQueueOutputDir(settings.queueOutputDir);
       if (Array.isArray(settings.characters)) {
         // 古い保存済み設定はキャラクターごとのid（Reactのリストキーとして
         // 使用）より前のものなので、既存のキャラクターにも安定したキーが
@@ -171,6 +176,7 @@ export function useSettingsPersistence({
       qualityToggle,
       varietyPlus,
       outputDir,
+      queueOutputDir,
       characters,
       vibeTransferImages,
       sectionState,
@@ -194,6 +200,7 @@ export function useSettingsPersistence({
       qualityToggle,
       varietyPlus,
       outputDir,
+      queueOutputDir,
       characters,
       vibeTransferImages,
       sectionState,
@@ -217,5 +224,10 @@ export function useSettingsPersistence({
     if (dir) setOutputDir(dir);
   }
 
-  return { settingsLoaded, currentSettings, handleChooseOutputDir };
+  async function handleChooseQueueOutputDir() {
+    const dir = await window.api.chooseOutputFolder();
+    if (dir) setQueueOutputDir(dir);
+  }
+
+  return { settingsLoaded, currentSettings, handleChooseOutputDir, handleChooseQueueOutputDir };
 }
